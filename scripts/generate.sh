@@ -12,7 +12,10 @@ rm -rf "$out"
 mkdir -p "$out"
 # A free-form value (the fields of a content, additional properties) is a kotlinx.serialization JsonElement:
 # kotlin.Any has no serializer.
+# NORMALIZE_31SPEC: OpenAPI 3.1 nullable types (["string", "null"]) become nullable before generation, so the models
+# composed with allOf (Content of ContentBase) keep them nullable too.
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
+  --openapi-normalizer NORMALIZE_31SPEC=true \
   -i /w/schema/exponential-core.openapi.json -g kotlin -c /w/openapi-generator.yaml -o "/w/$out" \
   --type-mappings AnyType=JsonElement,object=JsonElement --import-mappings JsonElement=kotlinx.serialization.json.JsonElement
 src="$out/src/main/kotlin/earth/exponential/client"
