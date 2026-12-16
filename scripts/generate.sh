@@ -10,13 +10,14 @@ IMAGE=docker.io/openapitools/openapi-generator-cli:v7.17.0
 out=build/openapi
 rm -rf "$out"
 mkdir -p "$out"
+python3 scripts/flatten-allof.py schema/exponential-core.openapi.json "$out/contract.json"
 # A free-form value (the fields of a content, additional properties) is a kotlinx.serialization JsonElement:
 # kotlin.Any has no serializer.
-# NORMALIZE_31SPEC: OpenAPI 3.1 nullable types (["string", "null"]) become nullable before generation, so the models
-# composed with allOf (Content of ContentBase) keep them nullable too.
+# NORMALIZE_31SPEC: OpenAPI 3.1 nullable types (["string", "null"]) become nullable before generation;
+# flatten-allof.py keeps them for Content (allOf [ContentBase]) as well.
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
   --openapi-normalizer NORMALIZE_31SPEC=true \
-  -i /w/schema/exponential-core.openapi.json -g kotlin -c /w/openapi-generator.yaml -o "/w/$out" \
+  -i "/w/$out/contract.json" -g kotlin -c /w/openapi-generator.yaml -o "/w/$out" \
   --type-mappings AnyType=JsonElement,object=JsonElement --import-mappings JsonElement=kotlinx.serialization.json.JsonElement
 src="$out/src/main/kotlin/earth/exponential/client"
 dst=client/src/main/kotlin/earth/exponential/client
