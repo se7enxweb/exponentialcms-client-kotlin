@@ -1,0 +1,96 @@
+# ContractApi
+
+All URIs are relative to *http://localhost*
+
+| Method | HTTP request | Description |
+| ------------- | ------------- | ------------- |
+| [**getOpenApiDocument**](ContractApi.md#getOpenApiDocument) | **GET** /openapi.json | This document (also at /api/openapi.json). |
+| [**getVersion**](ContractApi.md#getVersion) | **GET** /version | The API version, the kernel version and the schema hashes. |
+
+
+<a id="getOpenApiDocument"></a>
+# **getOpenApiDocument**
+> KotlinxserializationjsonJsonElement getOpenApiDocument()
+
+This document (also at /api/openapi.json).
+
+### Example
+```kotlin
+// Import classes:
+//import earth.exponential.client.infrastructure.*
+//import earth.exponential.client.models.*
+
+val apiInstance = ContractApi()
+try {
+    val result : KotlinxserializationjsonJsonElement = apiInstance.getOpenApiDocument()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ContractApi#getOpenApiDocument")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ContractApi#getOpenApiDocument")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**KotlinxserializationjsonJsonElement**](KotlinxserializationjsonJsonElement.md)
+
+### Authorization
+
+
+Configure bearer:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+<a id="getVersion"></a>
+# **getVersion**
+> Version getVersion()
+
+The API version, the kernel version and the schema hashes.
+
+### Example
+```kotlin
+// Import classes:
+//import earth.exponential.client.infrastructure.*
+//import earth.exponential.client.models.*
+
+val apiInstance = ContractApi()
+try {
+    val result : Version = apiInstance.getVersion()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ContractApi#getVersion")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ContractApi#getVersion")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Version**](Version.md)
+
+### Authorization
+
+
+Configure bearer:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
