@@ -5,7 +5,9 @@ name: Release
 # account (OWNER-CHECKLIST.md), on Maven Central as earth.exponential:exponentialcms-client.
 # A published version is never changed or replaced; the next fix is the next version (0.0.9, 0.0.10).
 #
-# Maven Central needs these repository secrets; without them that job says so and does nothing:
+# Maven Central needs the namespace earth.exponential verified in the Central Portal (then the repository variable
+# MAVEN_CENTRAL_NAMESPACE_VERIFIED is set to true) and these repository secrets; without them that job says so and
+# does nothing:
 #   MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD  a user token of central.sonatype.com (Account, Generate User Token)
 #   SIGNING_KEY, SIGNING_KEY_PASSWORD               the ASCII-armored private GPG key the artifacts are signed with
 
@@ -103,7 +105,10 @@ jobs:
     steps:
       - name: The Central Portal secrets are there
         run: |
-          if [ -z "$ORG_GRADLE_PROJECT_mavenCentralUsername" ] || [ -z "$ORG_GRADLE_PROJECT_signingInMemoryKey" ]; then
+          if [ "${{ vars.MAVEN_CENTRAL_NAMESPACE_VERIFIED }}" != "true" ]; then
+            echo "::notice::Maven Central skipped: the namespace earth.exponential is not verified yet (OWNER-CHECKLIST.md, then the variable MAVEN_CENTRAL_NAMESPACE_VERIFIED=true)"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          elif [ -z "$ORG_GRADLE_PROJECT_mavenCentralUsername" ] || [ -z "$ORG_GRADLE_PROJECT_signingInMemoryKey" ]; then
             echo "::notice::Maven Central skipped: the secrets MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD, SIGNING_KEY and SIGNING_KEY_PASSWORD are not set (OWNER-CHECKLIST.md)"
             echo "SKIP=1" >> "$GITHUB_ENV"
           fi
