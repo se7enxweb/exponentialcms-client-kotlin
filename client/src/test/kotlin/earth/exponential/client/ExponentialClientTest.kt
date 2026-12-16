@@ -58,7 +58,7 @@ class ExponentialClientTest {
         assertEquals("\"v1\"", response.etag)
         val request = server.takeRequest(5, TimeUnit.SECONDS)!!
         assertEquals("/api/content/v1/version", request.path)
-        assertEquals("application/json", request.getHeader("Accept"))
+        assertEquals("application/json, application/problem+json", request.getHeader("Accept"))
     }
 
     @Test
