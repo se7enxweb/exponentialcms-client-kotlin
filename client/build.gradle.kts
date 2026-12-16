@@ -29,6 +29,11 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
 }
 
+// The schema hash the client was generated from (ExponentialClient.schemaHash) travels in the jar
+tasks.processResources {
+    from(rootProject.file("schema/SOURCE.json")) { into("earth/exponential/client") }
+}
+
 tasks.test {
     useJUnitPlatform()
     val testJava = providers.gradleProperty("testJava").orElse("11").get().toInt()

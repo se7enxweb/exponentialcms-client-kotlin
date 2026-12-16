@@ -14,7 +14,7 @@ mkdir -p "$out"
 # kotlin.Any has no serializer.
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
   -i /w/schema/exponential-core.openapi.json -g kotlin -c /w/openapi-generator.yaml -o "/w/$out" \
-  --type-mappings AnyType=kotlinx.serialization.json.JsonElement,object=kotlinx.serialization.json.JsonElement
+  --type-mappings AnyType=JsonElement,object=JsonElement --import-mappings JsonElement=kotlinx.serialization.json.JsonElement
 src="$out/src/main/kotlin/earth/exponential/client"
 dst=client/src/main/kotlin/earth/exponential/client
 mkdir -p "$dst"
