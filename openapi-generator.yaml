@@ -1,0 +1,14 @@
+# OpenAPI Generator settings for the Kotlin client (kotlin generator, scripts/generate.sh).
+# jvm-okhttp4: OkHttp, which runs on Android API 21+ and every JVM 8+.
+# kotlinx_serialization: no reflection, works with R8/ProGuard on Android without keep rules for the models.
+# dateLibrary string: date-time values stay ISO 8601 strings, because java.time needs Android API 26 (or desugaring).
+packageName: earth.exponential.client
+groupId: earth.exponential
+artifactId: exponentialcms-client
+artifactVersion: 0.0.1
+library: jvm-okhttp4
+serializationLibrary: kotlinx_serialization
+dateLibrary: string
+enumPropertyNaming: UPPERCASE
+omitGradleWrapper: true
+sourceFolder: src/main/kotlin
