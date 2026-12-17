@@ -114,7 +114,9 @@ class ExponentialClientTest {
         assertEquals(57, client.resolve("/About-us").id)
         assertEquals(1, client.search("team", classes = "article", parentLocationId = 2).items.size)
 
-        assertEquals("/About-us", server.takeRequest().requestUrl!!.queryParameter("path"))
+        val resolve = server.takeRequest().requestUrl!!
+        assertEquals("/About-us", resolve.queryParameter("urlAlias"))
+        assertEquals(null, resolve.queryParameter("path"))
         val search = server.takeRequest().requestUrl!!
         assertEquals("/api/content/v1/search", search.encodedPath)
         assertEquals("team", search.queryParameter("q"))

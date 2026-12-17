@@ -11,6 +11,8 @@
 - Updated: `GET /resolve` takes `urlAlias`; `path` is deprecated and still accepted.
 - Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and eztags
   fields carry `<field>_tags`.
+- Updated: `ExponentialClient.resolve` sends the address as `urlAlias` (before: `path`), and passes no `If-None-Match`
+  where the generated operations now take one (version, children, search, classes).
 
 ## 0.0.1
 

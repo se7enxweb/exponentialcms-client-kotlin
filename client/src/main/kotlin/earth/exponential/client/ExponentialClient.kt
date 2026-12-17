@@ -73,7 +73,7 @@ class ExponentialClient @JvmOverloads constructor(
     suspend fun version(): Version = versionResponse().require()
 
     /** [version] with the answer's status and headers (ETag, X-Exponential-Schema). */
-    suspend fun versionResponse(): ExponentialResponse<Version> = send { contractApi.getVersionWithHttpInfo() }
+    suspend fun versionResponse(): ExponentialResponse<Version> = send { contractApi.getVersionWithHttpInfo(ifNoneMatch = null) }
 
     /**
      * A content by its id (GET /content/{contentId}).
@@ -137,10 +137,10 @@ class ExponentialClient @JvmOverloads constructor(
         classes: String? = null,
         depth: Int? = null,
     ): ContentPage = send {
-        contentApi.listChildrenWithHttpInfo(locationId, lang, imageAliases, limit, offset, cursor, sort, order, classes, depth)
+        contentApi.listChildrenWithHttpInfo(locationId, lang, imageAliases, limit, offset, cursor, sort, order, classes, depth, ifNoneMatch = null)
     }.require()
 
-    /** The content at a URL path of the site, e.g. `/About-us` (GET /resolve). */
+    /** The content at a URL alias of the site, e.g. `/About-us` (GET /resolve?urlAlias=). */
     suspend fun resolve(path: String, lang: String? = null, imageAliases: String? = null): Content =
         resolveResponse(path, lang, imageAliases).require()
 
@@ -150,7 +150,9 @@ class ExponentialClient @JvmOverloads constructor(
         lang: String? = null,
         imageAliases: String? = null,
         ifNoneMatch: String? = null,
-    ): ExponentialResponse<Content> = send { contentApi.resolvePathWithHttpInfo(path, lang, imageAliases, ifNoneMatch) }
+    ): ExponentialResponse<Content> = send {
+        contentApi.resolvePathWithHttpInfo(urlAlias = path, path = null, lang = lang, imageAliases = imageAliases, ifNoneMatch = ifNoneMatch)
+    }
 
     /** A full text search (GET /search). */
     suspend fun search(
@@ -163,15 +165,15 @@ class ExponentialClient @JvmOverloads constructor(
         offset: Int? = null,
         cursor: String? = null,
     ): ContentPage = send {
-        contentApi.searchWithHttpInfo(q, classes, parentLocationId, lang, imageAliases, limit, offset, cursor)
+        contentApi.searchWithHttpInfo(q, classes, parentLocationId, lang, imageAliases, limit, offset, cursor, ifNoneMatch = null)
     }.require()
 
     /** Every content class the API exposes (GET /classes). */
-    suspend fun contentClasses(): ContentClassList = send { classesApi.listClassesWithHttpInfo() }.require()
+    suspend fun contentClasses(): ContentClassList = send { classesApi.listClassesWithHttpInfo(ifNoneMatch = null) }.require()
 
     /** A content class by its identifier (GET /classes/{identifier}). */
     suspend fun contentClass(identifier: String): ContentClass =
-        send { classesApi.getClassWithHttpInfo(identifier) }.require()
+        send { classesApi.getClassWithHttpInfo(identifier, ifNoneMatch = null) }.require()
 
     // --- Java: CompletableFuture variants ----------------------------------------------------------------------
 
