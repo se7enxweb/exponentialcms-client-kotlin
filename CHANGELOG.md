@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.3
+
+- Updated: `ExponentialClient.resolve` sends the address as both `urlAlias` and `path`. 0.0.2 sent only `urlAlias`,
+  which installations on a kernel before the 6.0.15 contract do not know (they answer "path is required"); the kernel
+  takes `urlAlias` when both are sent.
+
 ## 0.0.2
 
 - Updated: The client is generated from the kernel's extended contract `share/api/exponential-extended.openapi.json`

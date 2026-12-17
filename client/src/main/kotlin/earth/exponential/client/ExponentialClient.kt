@@ -151,7 +151,8 @@ class ExponentialClient @JvmOverloads constructor(
         imageAliases: String? = null,
         ifNoneMatch: String? = null,
     ): ExponentialResponse<Content> = send {
-        contentApi.resolvePathWithHttpInfo(urlAlias = path, path = null, lang = lang, imageAliases = imageAliases, ifNoneMatch = ifNoneMatch)
+        // both names: a kernel before the 6.0.15 contract knows only path; a current one takes urlAlias when both are sent
+        contentApi.resolvePathWithHttpInfo(urlAlias = path, path = path, lang = lang, imageAliases = imageAliases, ifNoneMatch = ifNoneMatch)
     }
 
     /** A full text search (GET /search). */
