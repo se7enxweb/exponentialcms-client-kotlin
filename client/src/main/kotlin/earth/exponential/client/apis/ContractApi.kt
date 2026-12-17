@@ -51,6 +51,7 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * GET /openapi.json
      * This document (also at /api/openapi.json).
      * 
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return kotlinx.serialization.json.JsonElement
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -60,8 +61,8 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getOpenApiDocument() : kotlinx.serialization.json.JsonElement {
-        val localVarResponse = getOpenApiDocumentWithHttpInfo()
+    fun getOpenApiDocument(ifNoneMatch: kotlin.String? = null) : kotlinx.serialization.json.JsonElement {
+        val localVarResponse = getOpenApiDocumentWithHttpInfo(ifNoneMatch = ifNoneMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlinx.serialization.json.JsonElement
@@ -82,14 +83,15 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * GET /openapi.json
      * This document (also at /api/openapi.json).
      * 
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ApiResponse<kotlinx.serialization.json.JsonElement?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getOpenApiDocumentWithHttpInfo() : ApiResponse<kotlinx.serialization.json.JsonElement?> {
-        val localVariableConfig = getOpenApiDocumentRequestConfig()
+    fun getOpenApiDocumentWithHttpInfo(ifNoneMatch: kotlin.String?) : ApiResponse<kotlinx.serialization.json.JsonElement?> {
+        val localVariableConfig = getOpenApiDocumentRequestConfig(ifNoneMatch = ifNoneMatch)
 
         return request<Unit, kotlinx.serialization.json.JsonElement>(
             localVariableConfig
@@ -99,12 +101,14 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
     /**
      * To obtain the request config of the operation getOpenApiDocument
      *
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return RequestConfig
      */
-    fun getOpenApiDocumentRequestConfig() : RequestConfig<Unit> {
+    fun getOpenApiDocumentRequestConfig(ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifNoneMatch?.apply { localVariableHeaders["If-None-Match"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
         return RequestConfig(
@@ -121,6 +125,7 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * GET /version
      * The API version, the kernel version and the schema hashes.
      * 
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return Version
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -130,8 +135,8 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getVersion() : Version {
-        val localVarResponse = getVersionWithHttpInfo()
+    fun getVersion(ifNoneMatch: kotlin.String? = null) : Version {
+        val localVarResponse = getVersionWithHttpInfo(ifNoneMatch = ifNoneMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Version
@@ -152,14 +157,15 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * GET /version
      * The API version, the kernel version and the schema hashes.
      * 
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ApiResponse<Version?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getVersionWithHttpInfo() : ApiResponse<Version?> {
-        val localVariableConfig = getVersionRequestConfig()
+    fun getVersionWithHttpInfo(ifNoneMatch: kotlin.String?) : ApiResponse<Version?> {
+        val localVariableConfig = getVersionRequestConfig(ifNoneMatch = ifNoneMatch)
 
         return request<Unit, Version>(
             localVariableConfig
@@ -169,12 +175,14 @@ class ContractApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
     /**
      * To obtain the request config of the operation getVersion
      *
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return RequestConfig
      */
-    fun getVersionRequestConfig() : RequestConfig<Unit> {
+    fun getVersionRequestConfig(ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifNoneMatch?.apply { localVariableHeaders["If-None-Match"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
         return RequestConfig(

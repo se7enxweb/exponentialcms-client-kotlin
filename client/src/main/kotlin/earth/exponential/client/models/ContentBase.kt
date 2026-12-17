@@ -100,7 +100,7 @@ data class ContentBase (
     val href: kotlin.String,
 
     @Contextual @SerialName(value = "fields")
-    val fields: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>
+    val fields: kotlinx.serialization.json.JsonElement
 
 ) {
 

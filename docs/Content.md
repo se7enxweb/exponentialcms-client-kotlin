@@ -20,7 +20,7 @@
 | **url** | **kotlin.String** | The address on the site, in this siteaccess. |  |
 | **location** | [**Location**](Location.md) |  |  |
 | **href** | **kotlin.String** | This content in the API. |  |
-| **fields** | [**kotlin.collections.Map&lt;kotlin.String, kotlinx.serialization.json.JsonElement&gt;**](kotlinx.serialization.json.JsonElement.md) |  |  |
+| **fields** | [**kotlinx.serialization.json.JsonElement**](.md) |  |  |
 
 
 

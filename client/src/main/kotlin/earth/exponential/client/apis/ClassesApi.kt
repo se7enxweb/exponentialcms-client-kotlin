@@ -53,6 +53,7 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * One content class.
      * 
      * @param identifier The class identifier.
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ContentClass
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +63,8 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getClass(identifier: kotlin.String) : ContentClass {
-        val localVarResponse = getClassWithHttpInfo(identifier = identifier)
+    fun getClass(identifier: kotlin.String, ifNoneMatch: kotlin.String? = null) : ContentClass {
+        val localVarResponse = getClassWithHttpInfo(identifier = identifier, ifNoneMatch = ifNoneMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ContentClass
@@ -85,14 +86,15 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * One content class.
      * 
      * @param identifier The class identifier.
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ApiResponse<ContentClass?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getClassWithHttpInfo(identifier: kotlin.String) : ApiResponse<ContentClass?> {
-        val localVariableConfig = getClassRequestConfig(identifier = identifier)
+    fun getClassWithHttpInfo(identifier: kotlin.String, ifNoneMatch: kotlin.String?) : ApiResponse<ContentClass?> {
+        val localVariableConfig = getClassRequestConfig(identifier = identifier, ifNoneMatch = ifNoneMatch)
 
         return request<Unit, ContentClass>(
             localVariableConfig
@@ -103,12 +105,14 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation getClass
      *
      * @param identifier The class identifier.
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return RequestConfig
      */
-    fun getClassRequestConfig(identifier: kotlin.String) : RequestConfig<Unit> {
+    fun getClassRequestConfig(identifier: kotlin.String, ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifNoneMatch?.apply { localVariableHeaders["If-None-Match"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
         return RequestConfig(
@@ -125,6 +129,7 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * GET /classes
      * The content classes of the API and their fields.
      * 
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ContentClassList
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -134,8 +139,8 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listClasses() : ContentClassList {
-        val localVarResponse = listClassesWithHttpInfo()
+    fun listClasses(ifNoneMatch: kotlin.String? = null) : ContentClassList {
+        val localVarResponse = listClassesWithHttpInfo(ifNoneMatch = ifNoneMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ContentClassList
@@ -156,14 +161,15 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * GET /classes
      * The content classes of the API and their fields.
      * 
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ApiResponse<ContentClassList?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listClassesWithHttpInfo() : ApiResponse<ContentClassList?> {
-        val localVariableConfig = listClassesRequestConfig()
+    fun listClassesWithHttpInfo(ifNoneMatch: kotlin.String?) : ApiResponse<ContentClassList?> {
+        val localVariableConfig = listClassesRequestConfig(ifNoneMatch = ifNoneMatch)
 
         return request<Unit, ContentClassList>(
             localVariableConfig
@@ -173,12 +179,14 @@ class ClassesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     /**
      * To obtain the request config of the operation listClasses
      *
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return RequestConfig
      */
-    fun listClassesRequestConfig() : RequestConfig<Unit> {
+    fun listClassesRequestConfig(ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifNoneMatch?.apply { localVariableHeaders["If-None-Match"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
         return RequestConfig(
