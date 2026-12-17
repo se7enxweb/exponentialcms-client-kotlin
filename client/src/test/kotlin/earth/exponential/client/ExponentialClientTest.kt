@@ -6,6 +6,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -69,10 +70,11 @@ class ExponentialClientTest {
 
         assertEquals("About us", content.name)
         assertEquals(59, content.location?.id)
-        assertEquals("About us", content.fields["title"]!!.jsonPrimitive.content)
-        assertEquals("Who we are.", (content.fields["intro"] as JsonObject)["text"]!!.jsonPrimitive.content)
-        assertEquals(2, (content.fields["tags"] as JsonArray).size)
-        assertEquals(JsonNull, content.fields["image"])
+        val fields = content.fields.jsonObject
+        assertEquals("About us", fields["title"]!!.jsonPrimitive.content)
+        assertEquals("Who we are.", (fields["intro"] as JsonObject)["text"]!!.jsonPrimitive.content)
+        assertEquals(2, (fields["tags"] as JsonArray).size)
+        assertEquals(JsonNull, fields["image"])
         val url = server.takeRequest().requestUrl!!
         assertEquals("/api/content/v1/content/57", url.encodedPath)
         assertEquals("ger-DE", url.queryParameter("lang"))

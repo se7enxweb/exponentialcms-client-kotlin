@@ -13,6 +13,8 @@
   fields carry `<field>_tags`.
 - Updated: `ExponentialClient.resolve` sends the address as `urlAlias` (before: `path`), and passes no `If-None-Match`
   where the generated operations now take one (version, children, search, classes).
+- Updated: `Content` follows the contract without `allOf`: `fields` is one `JsonElement` (a JSON object; read it with
+  `fields.jsonObject`), and the values the contract allows to be null (`published`, `url`, `location` ...) are nullable.
 
 ## 0.0.1
 

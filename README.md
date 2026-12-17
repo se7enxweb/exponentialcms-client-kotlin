@@ -48,6 +48,7 @@ Kotlin, with coroutines:
 
 ```kotlin
 import earth.exponential.client.ExponentialClient
+import kotlinx.serialization.json.jsonObject
 
 val client = ExponentialClient("https://www.example.com/api/content/v1")
 
@@ -56,8 +57,8 @@ suspend fun read() {
     val page = client.children(2, limit = 10)           // the children of location 2
     for (item in page.items) println(item.name)
     val next = client.children(2, limit = 10, cursor = page.nextCursor)
-    val about = client.resolve("/About-us")             // the content at a URL path
-    val title = about.fields["title"]                   // fields are kotlinx.serialization JsonElements
+    val about = client.resolve("/About-us")             // the content at a URL alias
+    val title = about.fields.jsonObject["title"]        // fields: one kotlinx.serialization JsonObject
 }
 ```
 
