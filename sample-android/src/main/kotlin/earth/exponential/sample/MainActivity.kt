@@ -12,6 +12,7 @@ import earth.exponential.client.models.Content
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.jsonObject
 import java.io.IOException
 
 /**
@@ -59,7 +60,7 @@ class MainActivity : Activity() {
             scope.launch {
                 try {
                     val content = client.content(item.id)
-                    status.text = content.name + "\n" + content.fields.entries.joinToString("\n") { (name, value) ->
+                    status.text = content.name + "\n" + content.fields.jsonObject.entries.joinToString("\n") { (name, value) ->
                         "$name: " + value.toString().take(120)
                     }
                 } catch (e: ExponentialApiException) {

@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost*
 
 <a id="getOpenApiDocument"></a>
 # **getOpenApiDocument**
-> kotlinx.serialization.json.JsonElement getOpenApiDocument()
+> kotlinx.serialization.json.JsonElement getOpenApiDocument(ifNoneMatch)
 
 This document (also at /api/openapi.json).
 
@@ -21,8 +21,9 @@ This document (also at /api/openapi.json).
 //import earth.exponential.client.models.*
 
 val apiInstance = ContractApi()
+val ifNoneMatch : kotlin.String = ifNoneMatch_example // kotlin.String | The ETag of an answer the client has: 304 when it is still current.
 try {
-    val result : kotlinx.serialization.json.JsonElement = apiInstance.getOpenApiDocument()
+    val result : kotlinx.serialization.json.JsonElement = apiInstance.getOpenApiDocument(ifNoneMatch)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ContractApi#getOpenApiDocument")
@@ -34,7 +35,9 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ifNoneMatch** | **kotlin.String**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -53,7 +56,7 @@ Configure bearer:
 
 <a id="getVersion"></a>
 # **getVersion**
-> Version getVersion()
+> Version getVersion(ifNoneMatch)
 
 The API version, the kernel version and the schema hashes.
 
@@ -64,8 +67,9 @@ The API version, the kernel version and the schema hashes.
 //import earth.exponential.client.models.*
 
 val apiInstance = ContractApi()
+val ifNoneMatch : kotlin.String = ifNoneMatch_example // kotlin.String | The ETag of an answer the client has: 304 when it is still current.
 try {
-    val result : Version = apiInstance.getVersion()
+    val result : Version = apiInstance.getVersion(ifNoneMatch)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ContractApi#getVersion")
@@ -77,7 +81,9 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ifNoneMatch** | **kotlin.String**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 

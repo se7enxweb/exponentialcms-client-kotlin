@@ -377,6 +377,7 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * @param order ASC or DESC (with sort). (optional)
      * @param propertyClass Comma separated class identifiers: only these. (optional)
      * @param depth How deep (default 1: the children). (optional)
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ContentPage
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -386,8 +387,8 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listChildren(locationId: kotlin.Int, lang: kotlin.String? = null, imageAliases: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sort: SortListChildren? = null, order: OrderListChildren? = null, propertyClass: kotlin.String? = null, depth: kotlin.Int? = null) : ContentPage {
-        val localVarResponse = listChildrenWithHttpInfo(locationId = locationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor, sort = sort, order = order, propertyClass = propertyClass, depth = depth)
+    fun listChildren(locationId: kotlin.Int, lang: kotlin.String? = null, imageAliases: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sort: SortListChildren? = null, order: OrderListChildren? = null, propertyClass: kotlin.String? = null, depth: kotlin.Int? = null, ifNoneMatch: kotlin.String? = null) : ContentPage {
+        val localVarResponse = listChildrenWithHttpInfo(locationId = locationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor, sort = sort, order = order, propertyClass = propertyClass, depth = depth, ifNoneMatch = ifNoneMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ContentPage
@@ -418,14 +419,15 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * @param order ASC or DESC (with sort). (optional)
      * @param propertyClass Comma separated class identifiers: only these. (optional)
      * @param depth How deep (default 1: the children). (optional)
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ApiResponse<ContentPage?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listChildrenWithHttpInfo(locationId: kotlin.Int, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sort: SortListChildren?, order: OrderListChildren?, propertyClass: kotlin.String?, depth: kotlin.Int?) : ApiResponse<ContentPage?> {
-        val localVariableConfig = listChildrenRequestConfig(locationId = locationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor, sort = sort, order = order, propertyClass = propertyClass, depth = depth)
+    fun listChildrenWithHttpInfo(locationId: kotlin.Int, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sort: SortListChildren?, order: OrderListChildren?, propertyClass: kotlin.String?, depth: kotlin.Int?, ifNoneMatch: kotlin.String?) : ApiResponse<ContentPage?> {
+        val localVariableConfig = listChildrenRequestConfig(locationId = locationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor, sort = sort, order = order, propertyClass = propertyClass, depth = depth, ifNoneMatch = ifNoneMatch)
 
         return request<Unit, ContentPage>(
             localVariableConfig
@@ -445,9 +447,10 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * @param order ASC or DESC (with sort). (optional)
      * @param propertyClass Comma separated class identifiers: only these. (optional)
      * @param depth How deep (default 1: the children). (optional)
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return RequestConfig
      */
-    fun listChildrenRequestConfig(locationId: kotlin.Int, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sort: SortListChildren?, order: OrderListChildren?, propertyClass: kotlin.String?, depth: kotlin.Int?) : RequestConfig<Unit> {
+    fun listChildrenRequestConfig(locationId: kotlin.Int, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sort: SortListChildren?, order: OrderListChildren?, propertyClass: kotlin.String?, depth: kotlin.Int?, ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -480,6 +483,7 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifNoneMatch?.apply { localVariableHeaders["If-None-Match"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
         return RequestConfig(
@@ -495,8 +499,9 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     /**
      * GET /resolve
      * The content at a URL alias of the site (/about/company).
-     * 
-     * @param path The URL alias; / is the root of the siteaccess.
+     * Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
+     * @param urlAlias The URL alias; / is the root of the siteaccess. (optional)
+     * @param path Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. (optional)
      * @param lang The translation to read (eng-GB); default: the siteaccess languages in order. (optional)
      * @param imageAliases Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). (optional)
      * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
@@ -509,8 +514,8 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun resolvePath(path: kotlin.String, lang: kotlin.String? = null, imageAliases: kotlin.String? = null, ifNoneMatch: kotlin.String? = null) : Content {
-        val localVarResponse = resolvePathWithHttpInfo(path = path, lang = lang, imageAliases = imageAliases, ifNoneMatch = ifNoneMatch)
+    fun resolvePath(urlAlias: kotlin.String? = null, path: kotlin.String? = null, lang: kotlin.String? = null, imageAliases: kotlin.String? = null, ifNoneMatch: kotlin.String? = null) : Content {
+        val localVarResponse = resolvePathWithHttpInfo(urlAlias = urlAlias, path = path, lang = lang, imageAliases = imageAliases, ifNoneMatch = ifNoneMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Content
@@ -530,8 +535,9 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     /**
      * GET /resolve
      * The content at a URL alias of the site (/about/company).
-     * 
-     * @param path The URL alias; / is the root of the siteaccess.
+     * Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
+     * @param urlAlias The URL alias; / is the root of the siteaccess. (optional)
+     * @param path Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. (optional)
      * @param lang The translation to read (eng-GB); default: the siteaccess languages in order. (optional)
      * @param imageAliases Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). (optional)
      * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
@@ -541,8 +547,8 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun resolvePathWithHttpInfo(path: kotlin.String, lang: kotlin.String?, imageAliases: kotlin.String?, ifNoneMatch: kotlin.String?) : ApiResponse<Content?> {
-        val localVariableConfig = resolvePathRequestConfig(path = path, lang = lang, imageAliases = imageAliases, ifNoneMatch = ifNoneMatch)
+    fun resolvePathWithHttpInfo(urlAlias: kotlin.String?, path: kotlin.String?, lang: kotlin.String?, imageAliases: kotlin.String?, ifNoneMatch: kotlin.String?) : ApiResponse<Content?> {
+        val localVariableConfig = resolvePathRequestConfig(urlAlias = urlAlias, path = path, lang = lang, imageAliases = imageAliases, ifNoneMatch = ifNoneMatch)
 
         return request<Unit, Content>(
             localVariableConfig
@@ -552,17 +558,23 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     /**
      * To obtain the request config of the operation resolvePath
      *
-     * @param path The URL alias; / is the root of the siteaccess.
+     * @param urlAlias The URL alias; / is the root of the siteaccess. (optional)
+     * @param path Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. (optional)
      * @param lang The translation to read (eng-GB); default: the siteaccess languages in order. (optional)
      * @param imageAliases Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). (optional)
      * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return RequestConfig
      */
-    fun resolvePathRequestConfig(path: kotlin.String, lang: kotlin.String?, imageAliases: kotlin.String?, ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
+    fun resolvePathRequestConfig(urlAlias: kotlin.String?, path: kotlin.String?, lang: kotlin.String?, imageAliases: kotlin.String?, ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                put("path", listOf(path.toString()))
+                if (urlAlias != null) {
+                    put("urlAlias", listOf(urlAlias.toString()))
+                }
+                if (path != null) {
+                    put("path", listOf(path.toString()))
+                }
                 if (lang != null) {
                     put("lang", listOf(lang.toString()))
                 }
@@ -596,6 +608,7 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * @param limit Items per page (rest.ini DefaultLimit, at most MaxLimit). (optional)
      * @param offset Items to skip. (optional)
      * @param cursor The nextCursor of the page before (instead of offset). (optional)
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ContentPage
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -605,8 +618,8 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun search(q: kotlin.String, propertyClass: kotlin.String? = null, parentLocationId: kotlin.Int? = null, lang: kotlin.String? = null, imageAliases: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null) : ContentPage {
-        val localVarResponse = searchWithHttpInfo(q = q, propertyClass = propertyClass, parentLocationId = parentLocationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor)
+    fun search(q: kotlin.String, propertyClass: kotlin.String? = null, parentLocationId: kotlin.Int? = null, lang: kotlin.String? = null, imageAliases: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, ifNoneMatch: kotlin.String? = null) : ContentPage {
+        val localVarResponse = searchWithHttpInfo(q = q, propertyClass = propertyClass, parentLocationId = parentLocationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor, ifNoneMatch = ifNoneMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ContentPage
@@ -635,14 +648,15 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * @param limit Items per page (rest.ini DefaultLimit, at most MaxLimit). (optional)
      * @param offset Items to skip. (optional)
      * @param cursor The nextCursor of the page before (instead of offset). (optional)
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return ApiResponse<ContentPage?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun searchWithHttpInfo(q: kotlin.String, propertyClass: kotlin.String?, parentLocationId: kotlin.Int?, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ContentPage?> {
-        val localVariableConfig = searchRequestConfig(q = q, propertyClass = propertyClass, parentLocationId = parentLocationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor)
+    fun searchWithHttpInfo(q: kotlin.String, propertyClass: kotlin.String?, parentLocationId: kotlin.Int?, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, ifNoneMatch: kotlin.String?) : ApiResponse<ContentPage?> {
+        val localVariableConfig = searchRequestConfig(q = q, propertyClass = propertyClass, parentLocationId = parentLocationId, lang = lang, imageAliases = imageAliases, limit = limit, offset = offset, cursor = cursor, ifNoneMatch = ifNoneMatch)
 
         return request<Unit, ContentPage>(
             localVariableConfig
@@ -660,9 +674,10 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * @param limit Items per page (rest.ini DefaultLimit, at most MaxLimit). (optional)
      * @param offset Items to skip. (optional)
      * @param cursor The nextCursor of the page before (instead of offset). (optional)
+     * @param ifNoneMatch The ETag of an answer the client has: 304 when it is still current. (optional)
      * @return RequestConfig
      */
-    fun searchRequestConfig(q: kotlin.String, propertyClass: kotlin.String?, parentLocationId: kotlin.Int?, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    fun searchRequestConfig(q: kotlin.String, propertyClass: kotlin.String?, parentLocationId: kotlin.Int?, lang: kotlin.String?, imageAliases: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, ifNoneMatch: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -690,6 +705,7 @@ class ContentApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifNoneMatch?.apply { localVariableHeaders["If-None-Match"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
         return RequestConfig(

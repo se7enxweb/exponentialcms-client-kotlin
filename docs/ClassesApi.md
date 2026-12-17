@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost*
 
 <a id="getClass"></a>
 # **getClass**
-> ContentClass getClass(identifier)
+> ContentClass getClass(identifier, ifNoneMatch)
 
 One content class.
 
@@ -22,8 +22,9 @@ One content class.
 
 val apiInstance = ClassesApi()
 val identifier : kotlin.String = identifier_example // kotlin.String | The class identifier.
+val ifNoneMatch : kotlin.String = ifNoneMatch_example // kotlin.String | The ETag of an answer the client has: 304 when it is still current.
 try {
-    val result : ContentClass = apiInstance.getClass(identifier)
+    val result : ContentClass = apiInstance.getClass(identifier, ifNoneMatch)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ClassesApi#getClass")
@@ -35,9 +36,10 @@ try {
 ```
 
 ### Parameters
+| **identifier** | **kotlin.String**| The class identifier. | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **identifier** | **kotlin.String**| The class identifier. | |
+| **ifNoneMatch** | **kotlin.String**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -56,7 +58,7 @@ Configure bearer:
 
 <a id="listClasses"></a>
 # **listClasses**
-> ContentClassList listClasses()
+> ContentClassList listClasses(ifNoneMatch)
 
 The content classes of the API and their fields.
 
@@ -67,8 +69,9 @@ The content classes of the API and their fields.
 //import earth.exponential.client.models.*
 
 val apiInstance = ClassesApi()
+val ifNoneMatch : kotlin.String = ifNoneMatch_example // kotlin.String | The ETag of an answer the client has: 304 when it is still current.
 try {
-    val result : ContentClassList = apiInstance.listClasses()
+    val result : ContentClassList = apiInstance.listClasses(ifNoneMatch)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ClassesApi#listClasses")
@@ -80,7 +83,9 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ifNoneMatch** | **kotlin.String**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
