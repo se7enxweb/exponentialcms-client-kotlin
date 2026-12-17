@@ -43,8 +43,8 @@ class JavaUsageTest {
                 assertEquals("/api/content/v1/version", server.takeRequest().getPath());
                 assertEquals("1", server.takeRequest().getRequestUrl().queryParameter("limit"));
 
-                // the generated API, blocking
-                assertEquals(1, client.getContractApi().getVersion().getApi());
+                // the generated API, blocking (null: no If-None-Match)
+                assertEquals(1, client.getContractApi().getVersion(null).getApi());
                 server.takeRequest();
 
                 ExecutionException failure = null;
