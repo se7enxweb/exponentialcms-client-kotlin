@@ -5,7 +5,7 @@
 packageName: earth.exponential.client
 groupId: earth.exponential
 artifactId: exponentialcms-client
-artifactVersion: 0.0.1
+artifactVersion: 0.0.2
 library: jvm-okhttp4
 serializationLibrary: kotlinx_serialization
 dateLibrary: string
