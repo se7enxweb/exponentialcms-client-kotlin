@@ -22,18 +22,20 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
+ * The answer of access.capabilities: one item per node asked for, in the order asked, each node once.
  *
- * @param signedIn 
- * @param nodes 
+ * @param signedIn The request runs as a signed-in user (false: the anonymous user).
+ * @param nodes One per distinct node id asked for, in the order of nodeIds.
  */
 @Serializable
 
 data class AccessCapabilities (
 
+    /* The request runs as a signed-in user (false: the anonymous user). */
     @SerialName(value = "signedIn")
     val signedIn: kotlin.Boolean,
 
+    /* One per distinct node id asked for, in the order of nodeIds. */
     @SerialName(value = "nodes")
     val nodes: kotlin.collections.List<AccessNode>
 

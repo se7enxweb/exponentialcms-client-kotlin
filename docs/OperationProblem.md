@@ -11,6 +11,7 @@
 | **detail** | **kotlin.String** |  |  [optional] |
 | **requestId** | **kotlin.String** |  |  [optional] |
 | **errors** | [**kotlin.collections.List&lt;OperationProblemErrorsInner&gt;**](OperationProblemErrorsInner.md) | With code invalid (and some others): what failed, as sentences or as field and message. |  [optional] |
+| **currentVersion** | **kotlin.Int** | With code conflict of a publish with expectedVersion: the version published now. |  [optional] |
 
 
 <a id="Code"></a>

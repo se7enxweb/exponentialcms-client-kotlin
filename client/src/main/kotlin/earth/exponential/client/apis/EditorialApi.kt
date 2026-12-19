@@ -27,6 +27,8 @@ import earth.exponential.client.models.EditorialContentCreateRequest
 import earth.exponential.client.models.EditorialContentResult
 import earth.exponential.client.models.EditorialDiff
 import earth.exponential.client.models.EditorialDraftsCreateRequest
+import earth.exponential.client.models.EditorialDraftsPublishRequest
+import earth.exponential.client.models.EditorialDraftsUpdateRequest
 import earth.exponential.client.models.EditorialEditing
 import earth.exponential.client.models.EditorialForm
 import earth.exponential.client.models.EditorialInbox
@@ -553,6 +555,7 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Creates a draft of an object, from the current or a given version, in a language.
      * Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
      * @param objectId 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
      * @param editorialDraftsCreateRequest  (optional)
      * @return EditorialVersion
      * @throws IllegalStateException If the request is not correctly configured
@@ -563,8 +566,8 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun editorialDraftsCreate(objectId: kotlin.Int, editorialDraftsCreateRequest: EditorialDraftsCreateRequest? = null) : EditorialVersion {
-        val localVarResponse = editorialDraftsCreateWithHttpInfo(objectId = objectId, editorialDraftsCreateRequest = editorialDraftsCreateRequest)
+    fun editorialDraftsCreate(objectId: kotlin.Int, ifMatch: kotlin.String? = null, editorialDraftsCreateRequest: EditorialDraftsCreateRequest? = null) : EditorialVersion {
+        val localVarResponse = editorialDraftsCreateWithHttpInfo(objectId = objectId, ifMatch = ifMatch, editorialDraftsCreateRequest = editorialDraftsCreateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EditorialVersion
@@ -586,6 +589,7 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Creates a draft of an object, from the current or a given version, in a language.
      * Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
      * @param objectId 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
      * @param editorialDraftsCreateRequest  (optional)
      * @return ApiResponse<EditorialVersion?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -593,8 +597,8 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun editorialDraftsCreateWithHttpInfo(objectId: kotlin.Int, editorialDraftsCreateRequest: EditorialDraftsCreateRequest?) : ApiResponse<EditorialVersion?> {
-        val localVariableConfig = editorialDraftsCreateRequestConfig(objectId = objectId, editorialDraftsCreateRequest = editorialDraftsCreateRequest)
+    fun editorialDraftsCreateWithHttpInfo(objectId: kotlin.Int, ifMatch: kotlin.String?, editorialDraftsCreateRequest: EditorialDraftsCreateRequest?) : ApiResponse<EditorialVersion?> {
+        val localVariableConfig = editorialDraftsCreateRequestConfig(objectId = objectId, ifMatch = ifMatch, editorialDraftsCreateRequest = editorialDraftsCreateRequest)
 
         return request<EditorialDraftsCreateRequest, EditorialVersion>(
             localVariableConfig
@@ -605,13 +609,15 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * To obtain the request config of the operation editorialDraftsCreate
      *
      * @param objectId 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
      * @param editorialDraftsCreateRequest  (optional)
      * @return RequestConfig
      */
-    fun editorialDraftsCreateRequestConfig(objectId: kotlin.Int, editorialDraftsCreateRequest: EditorialDraftsCreateRequest?) : RequestConfig<EditorialDraftsCreateRequest> {
+    fun editorialDraftsCreateRequestConfig(objectId: kotlin.Int, ifMatch: kotlin.String?, editorialDraftsCreateRequest: EditorialDraftsCreateRequest?) : RequestConfig<EditorialDraftsCreateRequest> {
         val localVariableBody = editorialDraftsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifMatch?.apply { localVariableHeaders["If-Match"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
@@ -792,9 +798,11 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
     /**
      * POST /editorial/objects/{objectId}/versions/{version}/publish
      * Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
-     * Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+     * Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
      * @param objectId 
      * @param version 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+     * @param editorialDraftsPublishRequest  (optional)
      * @return EditorialScheduleResult
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -804,8 +812,8 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun editorialDraftsPublish(objectId: kotlin.Int, version: kotlin.Int) : EditorialScheduleResult {
-        val localVarResponse = editorialDraftsPublishWithHttpInfo(objectId = objectId, version = version)
+    fun editorialDraftsPublish(objectId: kotlin.Int, version: kotlin.Int, ifMatch: kotlin.String? = null, editorialDraftsPublishRequest: EditorialDraftsPublishRequest? = null) : EditorialScheduleResult {
+        val localVarResponse = editorialDraftsPublishWithHttpInfo(objectId = objectId, version = version, ifMatch = ifMatch, editorialDraftsPublishRequest = editorialDraftsPublishRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EditorialScheduleResult
@@ -825,19 +833,21 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
     /**
      * POST /editorial/objects/{objectId}/versions/{version}/publish
      * Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
-     * Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+     * Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
      * @param objectId 
      * @param version 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+     * @param editorialDraftsPublishRequest  (optional)
      * @return ApiResponse<EditorialScheduleResult?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun editorialDraftsPublishWithHttpInfo(objectId: kotlin.Int, version: kotlin.Int) : ApiResponse<EditorialScheduleResult?> {
-        val localVariableConfig = editorialDraftsPublishRequestConfig(objectId = objectId, version = version)
+    fun editorialDraftsPublishWithHttpInfo(objectId: kotlin.Int, version: kotlin.Int, ifMatch: kotlin.String?, editorialDraftsPublishRequest: EditorialDraftsPublishRequest?) : ApiResponse<EditorialScheduleResult?> {
+        val localVariableConfig = editorialDraftsPublishRequestConfig(objectId = objectId, version = version, ifMatch = ifMatch, editorialDraftsPublishRequest = editorialDraftsPublishRequest)
 
-        return request<Unit, EditorialScheduleResult>(
+        return request<EditorialDraftsPublishRequest, EditorialScheduleResult>(
             localVariableConfig
         )
     }
@@ -847,17 +857,105 @@ class EditorialApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      *
      * @param objectId 
      * @param version 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+     * @param editorialDraftsPublishRequest  (optional)
      * @return RequestConfig
      */
-    fun editorialDraftsPublishRequestConfig(objectId: kotlin.Int, version: kotlin.Int) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun editorialDraftsPublishRequestConfig(objectId: kotlin.Int, version: kotlin.Int, ifMatch: kotlin.String?, editorialDraftsPublishRequest: EditorialDraftsPublishRequest?) : RequestConfig<EditorialDraftsPublishRequest> {
+        val localVariableBody = editorialDraftsPublishRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifMatch?.apply { localVariableHeaders["If-Match"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json, application/problem+json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/editorial/objects/{objectId}/versions/{version}/publish".replace("{"+"objectId"+"}", encodeURIComponent(objectId.toString())).replace("{"+"version"+"}", encodeURIComponent(version.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PATCH /editorial/objects/{objectId}/versions/{version}
+     * Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+     * The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+     * @param objectId 
+     * @param version 
+     * @param editorialDraftsUpdateRequest 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+     * @return EditorialVersion
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun editorialDraftsUpdate(objectId: kotlin.Int, version: kotlin.Int, editorialDraftsUpdateRequest: EditorialDraftsUpdateRequest, ifMatch: kotlin.String? = null) : EditorialVersion {
+        val localVarResponse = editorialDraftsUpdateWithHttpInfo(objectId = objectId, version = version, editorialDraftsUpdateRequest = editorialDraftsUpdateRequest, ifMatch = ifMatch)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as EditorialVersion
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PATCH /editorial/objects/{objectId}/versions/{version}
+     * Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+     * The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+     * @param objectId 
+     * @param version 
+     * @param editorialDraftsUpdateRequest 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+     * @return ApiResponse<EditorialVersion?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun editorialDraftsUpdateWithHttpInfo(objectId: kotlin.Int, version: kotlin.Int, editorialDraftsUpdateRequest: EditorialDraftsUpdateRequest, ifMatch: kotlin.String?) : ApiResponse<EditorialVersion?> {
+        val localVariableConfig = editorialDraftsUpdateRequestConfig(objectId = objectId, version = version, editorialDraftsUpdateRequest = editorialDraftsUpdateRequest, ifMatch = ifMatch)
+
+        return request<EditorialDraftsUpdateRequest, EditorialVersion>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation editorialDraftsUpdate
+     *
+     * @param objectId 
+     * @param version 
+     * @param editorialDraftsUpdateRequest 
+     * @param ifMatch The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+     * @return RequestConfig
+     */
+    fun editorialDraftsUpdateRequestConfig(objectId: kotlin.Int, version: kotlin.Int, editorialDraftsUpdateRequest: EditorialDraftsUpdateRequest, ifMatch: kotlin.String?) : RequestConfig<EditorialDraftsUpdateRequest> {
+        val localVariableBody = editorialDraftsUpdateRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        ifMatch?.apply { localVariableHeaders["If-Match"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json, application/problem+json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/editorial/objects/{objectId}/versions/{version}".replace("{"+"objectId"+"}", encodeURIComponent(objectId.toString())).replace("{"+"version"+"}", encodeURIComponent(version.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
