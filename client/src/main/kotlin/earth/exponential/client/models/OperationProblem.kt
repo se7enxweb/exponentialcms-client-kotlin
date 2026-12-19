@@ -31,6 +31,7 @@ import kotlinx.serialization.Contextual
  * @param detail 
  * @param requestId 
  * @param errors With code invalid (and some others): what failed, as sentences or as field and message.
+ * @param currentVersion With code conflict of a publish with expectedVersion: the version published now.
  */
 @Serializable
 
@@ -56,7 +57,11 @@ data class OperationProblem (
 
     /* With code invalid (and some others): what failed, as sentences or as field and message. */
     @SerialName(value = "errors")
-    val errors: kotlin.collections.List<OperationProblemErrorsInner>? = null
+    val errors: kotlin.collections.List<OperationProblemErrorsInner>? = null,
+
+    /* With code conflict of a publish with expectedVersion: the version published now. */
+    @SerialName(value = "currentVersion")
+    val currentVersion: kotlin.Int? = null
 
 ) {
 

@@ -153,6 +153,8 @@ docs/EditorialContentResult.md
 docs/EditorialDiff.md
 docs/EditorialDiffField.md
 docs/EditorialDraftsCreateRequest.md
+docs/EditorialDraftsPublishRequest.md
+docs/EditorialDraftsUpdateRequest.md
 docs/EditorialEditing.md
 docs/EditorialEditingItem.md
 docs/EditorialField.md
@@ -632,6 +634,8 @@ src/main/kotlin/earth/exponential/client/models/EditorialContentResult.kt
 src/main/kotlin/earth/exponential/client/models/EditorialDiff.kt
 src/main/kotlin/earth/exponential/client/models/EditorialDiffField.kt
 src/main/kotlin/earth/exponential/client/models/EditorialDraftsCreateRequest.kt
+src/main/kotlin/earth/exponential/client/models/EditorialDraftsPublishRequest.kt
+src/main/kotlin/earth/exponential/client/models/EditorialDraftsUpdateRequest.kt
 src/main/kotlin/earth/exponential/client/models/EditorialEditing.kt
 src/main/kotlin/earth/exponential/client/models/EditorialEditingItem.kt
 src/main/kotlin/earth/exponential/client/models/EditorialField.kt
@@ -1065,6 +1069,8 @@ src/test/kotlin/earth/exponential/client/models/EditorialContentResultTest.kt
 src/test/kotlin/earth/exponential/client/models/EditorialDiffFieldTest.kt
 src/test/kotlin/earth/exponential/client/models/EditorialDiffTest.kt
 src/test/kotlin/earth/exponential/client/models/EditorialDraftsCreateRequestTest.kt
+src/test/kotlin/earth/exponential/client/models/EditorialDraftsPublishRequestTest.kt
+src/test/kotlin/earth/exponential/client/models/EditorialDraftsUpdateRequestTest.kt
 src/test/kotlin/earth/exponential/client/models/EditorialEditingItemTest.kt
 src/test/kotlin/earth/exponential/client/models/EditorialEditingTest.kt
 src/test/kotlin/earth/exponential/client/models/EditorialFieldTest.kt
