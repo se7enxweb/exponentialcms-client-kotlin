@@ -22,14 +22,15 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
+ * The answer of access.check: one item per module/function pair asked for, in the order asked, each pair once.
  *
- * @param items 
+ * @param items One per distinct pair of functions, in its order.
  */
 @Serializable
 
 data class AccessChecks (
 
+    /* One per distinct pair of functions, in its order. */
     @SerialName(value = "items")
     val items: kotlin.collections.List<AccessResult>
 

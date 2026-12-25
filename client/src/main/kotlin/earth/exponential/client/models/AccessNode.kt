@@ -21,68 +21,75 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
+ * What the requester may do with one node. A node the requester may not read, or that does not exist, answers read: false and every other member false or empty, so the two cannot be told apart.
  *
- * @param nodeId 
- * @param read 
- * @param edit 
- * @param remove 
- * @param hide 
- * @param move Move it away (where to is checked per target).
- * @param addLocation 
- * @param removeLocation 
- * @param create Create something below it.
- * @param createClasses The classes the requester may create below it (identifiers).
- * @param editLanguages The languages of the content the requester may edit (locales).
- * @param createLanguages The languages the requester may add a translation in.
- * @param diff Compare its versions.
+ * @param nodeId The node asked for.
+ * @param read Read it (content/read with its limitations).
+ * @param edit Edit its content (content/edit).
+ * @param remove Remove it (content/remove).
+ * @param hide Hide and reveal it (content/hide).
+ * @param move Move it away (content/move; where to is checked per target).
+ * @param addLocation Place its content at one more location.
+ * @param removeLocation Remove this location of its content.
+ * @param create Create something below it: true exactly when createClasses is not empty.
+ * @param createClasses The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none.
+ * @param editLanguages The locales of the translations of its content the requester may edit (eng-GB ...).
+ * @param createLanguages The locales the requester may add a translation of its content in.
+ * @param diff Compare the versions of its content (content/diff).
  */
 @Serializable
 
 data class AccessNode (
 
+    /* The node asked for. */
     @SerialName(value = "nodeId")
     val nodeId: kotlin.Int,
 
+    /* Read it (content/read with its limitations). */
     @SerialName(value = "read")
     val read: kotlin.Boolean,
 
+    /* Edit its content (content/edit). */
     @SerialName(value = "edit")
     val edit: kotlin.Boolean,
 
+    /* Remove it (content/remove). */
     @SerialName(value = "remove")
     val remove: kotlin.Boolean,
 
+    /* Hide and reveal it (content/hide). */
     @SerialName(value = "hide")
     val hide: kotlin.Boolean,
 
-    /* Move it away (where to is checked per target). */
+    /* Move it away (content/move; where to is checked per target). */
     @SerialName(value = "move")
     val move: kotlin.Boolean,
 
+    /* Place its content at one more location. */
     @SerialName(value = "addLocation")
     val addLocation: kotlin.Boolean,
 
+    /* Remove this location of its content. */
     @SerialName(value = "removeLocation")
     val removeLocation: kotlin.Boolean,
 
-    /* Create something below it. */
+    /* Create something below it: true exactly when createClasses is not empty. */
     @SerialName(value = "create")
     val create: kotlin.Boolean,
 
-    /* The classes the requester may create below it (identifiers). */
+    /* The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none. */
     @SerialName(value = "createClasses")
     val createClasses: kotlin.collections.List<kotlin.String>,
 
-    /* The languages of the content the requester may edit (locales). */
+    /* The locales of the translations of its content the requester may edit (eng-GB ...). */
     @SerialName(value = "editLanguages")
     val editLanguages: kotlin.collections.List<kotlin.String>,
 
-    /* The languages the requester may add a translation in. */
+    /* The locales the requester may add a translation of its content in. */
     @SerialName(value = "createLanguages")
     val createLanguages: kotlin.collections.List<kotlin.String>,
 
-    /* Compare its versions. */
+    /* Compare the versions of its content (content/diff). */
     @SerialName(value = "diff")
     val diff: kotlin.Boolean
 

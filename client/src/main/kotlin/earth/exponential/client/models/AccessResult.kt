@@ -21,30 +21,32 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
+ * Whether the requester holds one module function.
  *
- * @param module 
- * @param function 
- * @param access limited: by sections, subtrees, classes or the like, which are not answered.
+ * @param module The module asked for (content).
+ * @param function The function asked for (create).
+ * @param access yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist.
  */
 @Serializable
 
 data class AccessResult (
 
+    /* The module asked for (content). */
     @SerialName(value = "module")
     val module: kotlin.String,
 
+    /* The function asked for (create). */
     @SerialName(value = "function")
     val function: kotlin.String,
 
-    /* limited: by sections, subtrees, classes or the like, which are not answered. */
+    /* yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist. */
     @SerialName(value = "access")
     val access: AccessResult.Access
 
 ) {
 
     /**
-     * limited: by sections, subtrees, classes or the like, which are not answered.
+     * yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist.
      *
      * Values: YES,LIMITED,NO
      */
