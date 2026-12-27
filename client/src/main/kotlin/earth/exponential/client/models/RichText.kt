@@ -15,6 +15,7 @@
 
 package earth.exponential.client.models
 
+import earth.exponential.client.models.RichTextCustomTag
 import earth.exponential.client.models.RichTextLink
 
 import kotlinx.serialization.Serializable
@@ -28,6 +29,7 @@ import kotlinx.serialization.Contextual
  * @param text Plain text.
  * @param xml The stored XML.
  * @param links Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader's rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL.
+ * @param customTags The custom tags of the stored XML as data, in the order of the document. The same as RichText.customTags in GraphQL.
  */
 @Serializable
 
@@ -47,7 +49,11 @@ data class RichText (
 
     /* Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader's rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL. */
     @SerialName(value = "links")
-    val links: kotlin.collections.List<RichTextLink>
+    val links: kotlin.collections.List<RichTextLink>,
+
+    /* The custom tags of the stored XML as data, in the order of the document. The same as RichText.customTags in GraphQL. */
+    @SerialName(value = "customTags")
+    val customTags: kotlin.collections.List<RichTextCustomTag>
 
 ) {
 
