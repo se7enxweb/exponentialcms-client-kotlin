@@ -328,6 +328,8 @@ docs/Problem.md
 docs/Range.md
 docs/Rating.md
 docs/RichText.md
+docs/RichTextCustomTag.md
+docs/RichTextCustomTagAttribute.md
 docs/RichTextLink.md
 docs/RolesApi.md
 docs/RolesAssignment.md
@@ -795,6 +797,8 @@ src/main/kotlin/earth/exponential/client/models/Problem.kt
 src/main/kotlin/earth/exponential/client/models/Range.kt
 src/main/kotlin/earth/exponential/client/models/Rating.kt
 src/main/kotlin/earth/exponential/client/models/RichText.kt
+src/main/kotlin/earth/exponential/client/models/RichTextCustomTag.kt
+src/main/kotlin/earth/exponential/client/models/RichTextCustomTagAttribute.kt
 src/main/kotlin/earth/exponential/client/models/RichTextLink.kt
 src/main/kotlin/earth/exponential/client/models/RolesAssignment.kt
 src/main/kotlin/earth/exponential/client/models/RolesAssignments.kt
@@ -1229,6 +1233,8 @@ src/test/kotlin/earth/exponential/client/models/PriceTest.kt
 src/test/kotlin/earth/exponential/client/models/ProblemTest.kt
 src/test/kotlin/earth/exponential/client/models/RangeTest.kt
 src/test/kotlin/earth/exponential/client/models/RatingTest.kt
+src/test/kotlin/earth/exponential/client/models/RichTextCustomTagAttributeTest.kt
+src/test/kotlin/earth/exponential/client/models/RichTextCustomTagTest.kt
 src/test/kotlin/earth/exponential/client/models/RichTextLinkTest.kt
 src/test/kotlin/earth/exponential/client/models/RichTextTest.kt
 src/test/kotlin/earth/exponential/client/models/RolesAssignmentTest.kt
